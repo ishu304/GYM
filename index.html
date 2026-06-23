@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>PowerHouse Gym | Pro</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0d0d0d;
+      color: #f0f0f0;
+    }
+
+    /* ----- HEADER & NAVIGATION ----- */
+    header {
+      background: #111;
+      padding: 18px 20px;
+      text-align: center;
+      border-bottom: 3px solid #ff4500;
+    }
+
+    header h1 {
+      color: #ff4500;
+      letter-spacing: 2px;
+      font-size: 2rem;
+    }
+
+    nav {
+      background: #151515;
+      padding: 14px 15px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 20px;
+    }
+
+    nav a {
+      color: #eee;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+    }
+
+    nav a:hover {
+      color: #ff4500;
+      border-bottom-color: #ff4500;
+    }
+
+    /* ----- HERO SECTION (overlay) ----- */
+    .hero {
+      height: 90vh;
+      min-height: 500px;
+      background: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.65); /* darker overlay for readability */
+      backdrop-filter: blur(1px);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding: 20px;
+    }
+
+    .hero h2 {
+      font-size: clamp(2.4rem, 10vw, 4.8rem);
+      color: #ff4500;
+      text-shadow: 0 0 20px rgba(255,69,0,0.5);
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: clamp(1.1rem, 4vw, 1.6rem);
+      margin-bottom: 25px;
+      color: #ddd;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 34px;
+      background: #ff4500;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 50px;
+      margin: 8px 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      transition: 0.25s;
+      border: 2px solid transparent;
+      box-shadow: 0 4px 15px rgba(255,69,0,0.4);
+    }
+
+    .btn:hover {
+      background: transparent;
+      border-color: #ff4500;
+      color: #ff4500;
+      transform: scale(1.04);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #ff4500;
+      color: #fff;
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: #ff4500;
+      color: #fff;
+    }
+
+    /* ----- STATS (animated counter) ----- */
+    .stats-section {
+      background: #1a1a1a;
+      padding: 50px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px 60px;
+      border-bottom: 1px solid #2a2a2a;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-item i {
+      font-size: 2.8rem;
+      color: #ff4500;
+      margin-bottom: 8px;
+    }
+
+    .stat-number {
+      font-size: 3.2rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      color: #aaa;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.9rem;
+    }
+
+    /* ----- SECTION COMMON ----- */
+    .section {
+      padding: 70px 20px;
+      text-align: center;
+    }
+
+    .section h2 {
+      color: #ff4500;
+      font-size: 2.4rem;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section h2::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -10px;
+      transform: translateX(-50%);
+      width: 70px;
+      height: 4px;
+      background: #ff4500;
+      border-radius: 4px;
+    }
+
+    .section p.section-sub {
+      color: #bbb;
+      max-width: 700px;
+      margin: 10px auto 40px;
+      font-size: 1.1rem;
+    }
+
+    .cards {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: #1a1a1a;
+      padding: 28px 22px;
+      width: 280px;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(255,69,0,0.15);
+      transition: 0.3s ease;
+      border: 1px solid #2a2a2a;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 32px rgba(255,69,0,0.25);
+      border-color: #ff4500;
+    }
+
+    .card h3 {
+      color: #ff6a00;
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #ccc;
+      line-height: 1.5;
+    }
+
+    .trainer-img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 14px;
+      border: 2px solid #2a2a2a;
+      transition: 0.3s;
+    }
+
+    .card:hover .trainer-img {
+      border-color: #ff4500;
+    }
+
+    /* ----- GALLERY (transformation) ----- */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: 30px auto 0;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 2px solid #2a2a2a;
+      transition: 0.3s;
+      filter: grayscale(0.3);
+    }
+
+    .gallery-grid img:hover {
+      transform: scale(1.03);
+      border-color: #ff4500;
+      filter: grayscale(0);
+      box-shadow: 0 8px 20px rgba(255,69,0,0.3);
+    }
+
+    /* ----- BMI CALCULATOR ----- */
+    .bmi-box {
+      background: #1a1a1a;
+      max-width: 500px;
+      margin: 30px auto 0;
+      padding: 30px 25px;
+      border-radius: 30px;
+      border: 1px solid #2a2a2a;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+    }
+
+    .bmi-box input {
+      width: 100%;
+      padding: 14px;
+      border-radius: 40px;
+      border: none;
+      background: #2a2a2a;
+      color: #fff;
+      font-size: 1rem;
+      margin-bottom: 16px;
+      outline: 2px solid transparent;
+      transition: 0.2s;
+    }
+
+    .bmi-box input:focus {
+      outline: 2px solid #ff4500;
+      background: #222;
+    }
+
+    .bmi-box .btn-bmi {
+      background: #ff4500;
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      width: 100%;
+    }
+
+    .bmi-box .btn-bmi:hover {
+      background: #e63e00;
+      transform: scale(1.02);
+    }
+
+    #bmiResult {
+      margin-top: 18px;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #ffa07a;
+    }
+
+    /* ----- CONTACT FORM + MAP ----- */
+    .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .contact-form {
+      flex: 1 1 380px;
+      background: #1a1a1a;
+      padding: 30px 25px;
+      border-radius: 30px;
+      border: 1px solid #2a2a2a;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 18px;
+      border: none;
+      border-radius: 40px;
+      background: #2a2a2a;
+      color: #fff;
+      font-size: 1rem;
+      outline: 2px solid transparent;
+      transition: 0.2s;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: 2px solid #ff4500;
+      background: #222;
+    }
+
+    .contact-form textarea {
+      border-radius: 20px;
+      resize: vertical;
+    }
+
+    .contact-form button {
+      background: #ff4500;
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      width: 100%;
+      transition: 0.2s;
+    }
+
+    .contact-form button:hover {
+      background: #e63e00;
+    }
+
+    .map-container {
+      flex: 1 1 380px;
+      border-radius: 30px;
+      overflow: hidden;
+      border: 2px solid #2a2a2a;
+      min-height: 300px;
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 320px;
+      border: 0;
+    }
+
+    /* ----- WHATSAPP BUTTON (floating) ----- */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: #25d366;
+      color: white;
+      border-radius: 60px;
+      padding: 18px 22px;
+      font-size: 2.2rem;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+      z-index: 999;
+      transition: 0.25s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .whatsapp-float span {
+      font-size: 1.1rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.08);
+      background: #1ebe5c;
+    }
+
+    /* ----- FOOTER ----- */
+    footer {
+      background: #111;
+      padding: 35px 20px 25px;
+      text-align: center;
+      border-top: 3px solid #ff4500;
+      margin-top: 20px;
+    }
+
+    footer h3 {
+      color: #ff4500;
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    footer p {
+      color: #aaa;
+      margin: 6px 0;
+    }
+
+    footer .social-icons {
+      margin: 15px 0 10px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      font-size: 1.8rem;
+    }
+
+    footer .social-icons a {
+      color: #aaa;
+      transition: 0.2s;
+    }
+
+    footer .social-icons a:hover {
+      color: #ff4500;
+    }
+
+    /* ----- RESPONSIVE ----- */
+    @media (max-width: 768px) {
+      .hero h2 {
+        font-size: 2.8rem;
+      }
+      .card {
+        width: 90%;
+        max-width: 320px;
+      }
+      .stat-number {
+        font-size: 2.6rem;
+      }
+      .whatsapp-float {
+        padding: 14px 18px;
+        font-size: 1.8rem;
+        bottom: 20px;
+        right: 20px;
+      }
+      .whatsapp-float span {
+        display: none;
+      }
+      nav a {
+        font-size: 0.9rem;
+        margin: 0 6px;
+      }
+      .contact-grid {
+        flex-direction: column;
+        align-items: center;
+      }
+      .map-container {
+        width: 100%;
+        min-height: 260px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 1.6rem;
+      }
+      .hero h2 {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <h1><i class="fas fa-dumbbell" style="margin-right: 10px;"></i>POWERHOUSE GYM</h1>
+</header>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#home">Home</a>
+  <a href="#services">Services</a>
+  <a href="#plans">Plans</a>
+  <a href="#trainers">Trainers</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#bmi">BMI</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- HERO SECTION -->
+<section id="home" class="hero">
+  <div class="hero-content">
+    <h2>UNLEASH YOUR POWER</h2>
+    <p>Train Hard. Stay Strong. Become Unstoppable.</p>
+    <a href="#plans" class="btn"><i class="fas fa-bolt"></i> View Plans</a>
+    <a href="#contact" class="btn btn-outline"><i class="fas fa-user-plus"></i> Join Now</a>
+  </div>
+</section>
+
+<!-- ANIMATED STATS COUNTER -->
+<section class="stats-section" id="stats">
+  <div class="stat-item">
+    <i class="fas fa-users"></i>
+    <div class="stat-number" data-target="1200">0</div>
+    <div class="stat-label">Happy Members</div>
+  </div>
+  <div class="stat-item">
+    <i class="fas fa-trophy"></i>
+    <div class="stat-number" data-target="85">0</div>
+    <div class="stat-label">Awards</div>
+  </div>
+  <div class="stat-item">
+    <i class="fas fa-chalkboard-teacher"></i>
+    <div class="stat-number" data-target="24">0</div>
+    <div class="stat-label">Expert Trainers</div>
+  </div>
+  <div class="stat-item">
+    <i class="fas fa-clock"></i>
+    <div class="stat-number" data-target="7">0</div>
+    <div class="stat-label">Years of Excellence</div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section">
+  <h2>Our Services</h2>
+  <p class="section-sub">Premium facilities tailored to your fitness journey</p>
+  <div class="cards">
+    <div class="card"><h3><i class="fas fa-dumbbell"></i> Strength</h3><p>Build muscle & increase overall strength.</p></div>
+    <div class="card"><h3><i class="fas fa-fire"></i> Weight Loss</h3><p>Burn fat with expert workout programs.</p></div>
+    <div class="card"><h3><i class="fas fa-user-check"></i> Personal Training</h3><p>One-on-one coaching from certified pros.</p></div>
+    <div class="card"><h3><i class="fas fa-apple-alt"></i> Nutrition</h3><p>Customized diet plans for your goals.</p></div>
+  </div>
+</section>
+
+<!-- MEMBERSHIP PLANS -->
+<section id="plans" class="section" style="background: #121212;">
+  <h2>Membership Plans</h2>
+  <p class="section-sub">Choose the plan that fits your ambition</p>
+  <div class="cards">
+    <div class="card"><h3>Basic</h3><h2 style="color:#ff4500;">₹999</h2><p>Gym Access</p></div>
+    <div class="card"><h3>Premium</h3><h2 style="color:#ff4500;">₹1999</h2><p>Gym + Cardio + Trainer Support</p></div>
+    <div class="card"><h3>Elite</h3><h2 style="color:#ff4500;">₹2999</h2><p>All Features + Personal Coach</p></div>
+  </div>
+</section>
+
+<!-- TRAINERS -->
+<section id="trainers" class="section">
+  <h2>Meet Our Trainers</h2>
+  <p class="section-sub">Passionate experts ready to push your limits</p>
+  <div class="cards">
+    <div class="card">
+      <img class="trainer-img" src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=800" alt="Rahul">
+      <h3>Rahul Singh</h3><p>Strength Coach</p>
+    </div>
+    <div class="card">
+      <img class="trainer-img" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800" alt="Aman">
+      <h3>Aman Verma</h3><p>Fitness Coach</p>
+    </div>
+    <div class="card">
+      <img class="trainer-img" src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=800" alt="Priya">
+      <h3>Priya Sharma</h3><p>Nutrition Expert</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSFORMATION GALLERY -->
+<section id="gallery" class="section" style="background: #121212;">
+  <h2>Transformation Gallery</h2>
+  <p class="section-sub">Real results from real members</p>
+  <div class="gallery-grid">
+    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800" alt="transform1">
+    <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800" alt="transform2">
+    <img src="https://images.unsplash.com/photo-1534367507873-d2d7e24c797f?w=800" alt="transform3">
+    <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800" alt="transform4">
+  </div>
+</section>
+
+<!-- BMI CALCULATOR -->
+<section id="bmi" class="section">
+  <h2>BMI Calculator</h2>
+  <p class="section-sub">Know your body mass index</p>
+  <div class="bmi-box">
+    <input type="number" id="weight" placeholder="Weight (kg)" step="0.1">
+    <input type="number" id="height" placeholder="Height (cm)" step="0.1">
+    <button class="btn-bmi" id="calcBmi"><i class="fas fa-calculator"></i> Calculate BMI</button>
+    <div id="bmiResult">Your BMI will appear here</div>
+  </div>
+</section>
+
+<!-- CONTACT + MAP -->
+<section id="contact" class="section" style="background: #121212;">
+  <h2>Join PowerHouse Gym</h2>
+  <p class="section-sub">Get in touch, we’ll help you start strong</p>
+  <div class="contact-grid">
+    <div class="contact-form">
+      <input type="text" placeholder="Your Full Name">
+      <input type="tel" placeholder="Phone Number">
+      <textarea rows="4" placeholder="Your Fitness Goal"></textarea>
+      <button><i class="fas fa-paper-plane"></i> Submit</button>
+    </div>
+    <div class="map-container">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3151.835434509619!2d144.9537353153167!3d-37.81627997975159!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad65d5df1f4f8f7%3A0x5045675218ce6e0!2sMelbourne%20VIC%2C%20Australia!5e0!3m2!1sen!2sin!4v1617842243456" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<a href="https://wa.me/919876543210?text=Hey%20PowerHouse%20Gym%2C%20I%20want%20to%20join!" target="_blank" class="whatsapp-float" aria-label="WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+  <span>Chat Now</span>
+</a>
+
+<!-- FOOTER -->
+<footer>
+  <h3>PowerHouse Gym</h3>
+  <div class="social-icons">
+    <a href="#"><i class="fab fa-facebook"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-youtube"></i></a>
+  </div>
+  <p><i class="fas fa-phone-alt" style="color:#ff4500;"></i> +91 9876543210</p>
+  <p><i class="fas fa-envelope" style="color:#ff4500;"></i> info@powerhousegym.com</p>
+  <p style="margin-top: 15px; color: #666;">© 2026 PowerHouse Gym. All Rights Reserved.</p>
+</footer>
+
+<!-- JAVASCRIPT: Counter Animation + BMI -->
+<script>
+  (function() {
+    // ---------- STATS COUNTER ----------
+    const counters = document.querySelectorAll('.stat-number');
+    const speed = 180;
+
+    const animateCounter = (counter) => {
+      const target = parseInt(counter.getAttribute('data-target'));
+      let current = 0;
+      const increment = Math.ceil(target / 40);
+      const update = () => {
+        current += increment;
+        if (current >= target) {
+          counter.textContent = target;
+          return;
+        }
+        counter.textContent = current;
+        requestAnimationFrame(update);
+      };
+      update();
+    };
+
+    // Intersection Observer for stats
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const counter = entry.target;
+          if (counter.textContent === '0') {
+            animateCounter(counter);
+          }
+          // optionally unobserve after start
+        }
+      });
+    }, { threshold: 0.3 });
+
+    counters.forEach(c => observer.observe(c));
+
+    // ---------- BMI CALCULATOR ----------
+    const calcBtn = document.getElementById('calcBmi');
+    const weightInput = document.getElementById('weight');
+    const heightInput = document.getElementById('height');
+    const resultDiv = document.getElementById('bmiResult');
+
+    calcBtn.addEventListener('click', () => {
+      const weight = parseFloat(weightInput.value);
+      const height = parseFloat(heightInput.value);
+      if (!weight || !height || height <= 0 || weight <= 0) {
+        resultDiv.innerHTML = '⚠️ Please enter valid weight and height.';
+        return;
+      }
+      const heightM = height / 100;
+      const bmi = weight / (heightM * heightM);
+      let category = '';
+      if (bmi < 18.5) category = 'Underweight';
+      else if (bmi < 25) category = 'Normal weight';
+      else if (bmi < 30) category = 'Overweight';
+      else category = 'Obese';
+      resultDiv.innerHTML = `Your BMI: <strong>${bmi.toFixed(1)}</strong> (${category})`;
+    });
+
+  })();
+</script>
+
+</body>
+</html>
